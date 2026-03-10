@@ -1,31 +1,41 @@
-document.addEventListener("DOMContentLoaded", function () {
-
-    const toggleBtn = document.getElementById("themeToggle");
-
-// установка состояния чекбокса при загрузке
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
-    toggleBtn.checked = true;
-}
-
-toggleBtn.addEventListener("change", function () {
-    document.body.classList.toggle("dark");
-
-    if (document.body.classList.contains("dark")) {
-        localStorage.setItem("theme", "dark");
-    } else {
-        localStorage.setItem("theme", "light");
-    }
-});
-
-});
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Фильтр
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".card");
+console.log("script loaded");
+
+/* ---------------- ТЁМНАЯ ТЕМА ---------------- */
+
+const toggleBtn = document.getElementById("themeToggle");
+
+if (toggleBtn) {
+
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        toggleBtn.checked = true;
+    }
+
+    toggleBtn.addEventListener("change", () => {
+
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark");
+        } else {
+            localStorage.setItem("theme", "light");
+        }
+
+    });
+}
+
+
+/* ---------------- ФИЛЬТР КАРТОЧЕК ---------------- */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".card");
+
+if (filterButtons.length > 0) {
 
     filterButtons.forEach(button => {
+
         button.addEventListener("click", function () {
 
             filterButtons.forEach(btn => btn.classList.remove("active"));
@@ -34,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const category = this.textContent.trim();
 
             cards.forEach(card => {
+
                 const badge = card.querySelector(".category-badge").textContent.trim();
 
                 if (category === "All" || badge === category) {
@@ -41,17 +52,42 @@ document.addEventListener("DOMContentLoaded", () => {
                 } else {
                     card.style.display = "none";
                 }
+
             });
+
         });
+
     });
 
-});
+}
 
-document.addEventListener("DOMContentLoaded", () => {
+
+/* ---------------- МОДАЛКА LOGIN ---------------- */
 
 const modal = document.getElementById("authModal");
 const openBtn = document.getElementById("openAuth");
 const closeBtn = document.getElementById("closeAuth");
+
+if (modal && openBtn && closeBtn) {
+
+    openBtn.onclick = () => {
+        modal.style.display = "flex";
+    };
+
+    closeBtn.onclick = () => {
+        modal.style.display = "none";
+    };
+
+    window.onclick = (event) => {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    };
+
+}
+
+
+/* ---------------- ПЕРЕКЛЮЧЕНИЕ LOGIN / REGISTER ---------------- */
 
 const switchToRegister = document.getElementById("switchToRegister");
 const switchToLogin = document.getElementById("switchToLogin");
@@ -59,52 +95,46 @@ const switchToLogin = document.getElementById("switchToLogin");
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 
-openBtn.onclick = () => {
-    modal.style.display = "flex";
-};
+if (switchToRegister && switchToLogin) {
 
-closeBtn.onclick = () => {
-    modal.style.display = "none";
-};
+    switchToRegister.onclick = () => {
+        loginForm.style.display = "none";
+        registerForm.style.display = "block";
+    };
 
-window.onclick = function(event) {
-    if (event.target === modal) {
-        modal.style.display = "none";
-    }
-};
-switchToRegister.onclick = () => {
-    loginForm.style.display = "none";
-    registerForm.style.display = "block";
-};
+    switchToLogin.onclick = () => {
+        registerForm.style.display = "none";
+        loginForm.style.display = "block";
+    };
 
-switchToLogin.onclick = () => {
-    registerForm.style.display = "none";
-    loginForm.style.display = "block";
-};
+}
 
-document.addEventListener("DOMContentLoaded", () => {
 
-const registerForm = document.getElementById("registerForm");
+/* ---------------- ПРОВЕРКА ПАРОЛЯ ---------------- */
+
 const password = document.getElementById("regPassword");
 const password2 = document.getElementById("regPassword2");
 const errorText = document.getElementById("passwordError");
 
-registerForm.addEventListener("submit", (e) => {
+if (registerForm) {
 
-    if (password.value !== password2.value) {
-        e.preventDefault(); // блокируем отправку формы
-        errorText.textContent = "Passwords do not match";
-        errorText.style.display = "block";
-        password2.focus();
-        return;
-    }
+    registerForm.addEventListener("submit", (e) => {
 
-    errorText.style.display = "none";
+        if (password.value !== password2.value) {
+
+            e.preventDefault();
+            errorText.textContent = "Passwords do not match";
+            errorText.style.display = "block";
+            password2.focus();
+
+        } else {
+
+            errorText.style.display = "none";
+
+        }
+
+    });
+
+}
 
 });
-
-});
-
-});
-
-console.log("script loaded");

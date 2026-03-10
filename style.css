@@ -334,7 +334,7 @@ footer {
   content: "";
   height: 28px;
   width: 28px;
-  left: 2px;
+  left: 3px;
   bottom: 5px;
   background-color: white;
   transition: 0.4s;
@@ -362,7 +362,7 @@ footer {
 
 .theme-switch input:checked + .slider::after {
   content: "🌙";
-  left: 32px;
+  left: 31px;
 }
 
 /* Блок статьи */
