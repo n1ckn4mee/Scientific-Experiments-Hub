@@ -2,23 +2,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const toggleBtn = document.getElementById("themeToggle");
 
-    // если кнопки нет — просто выходим
-    if (!toggleBtn) return;
+// установка состояния чекбокса при загрузке
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    toggleBtn.checked = true;
+}
 
-    // проверка сохранённой темы
-    if (localStorage.getItem("theme") === "dark") {
-        document.body.classList.add("dark");
+toggleBtn.addEventListener("change", function () {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
     }
-
-    toggleBtn.addEventListener("click", function () {
-        document.body.classList.toggle("dark");
-
-        if (document.body.classList.contains("dark")) {
-            localStorage.setItem("theme", "dark");
-        } else {
-            localStorage.setItem("theme", "light");
-        }
-    });
+});
 
 });
 document.addEventListener("DOMContentLoaded", () => {
@@ -48,3 +46,65 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+
+const modal = document.getElementById("authModal");
+const openBtn = document.getElementById("openAuth");
+const closeBtn = document.getElementById("closeAuth");
+
+const switchToRegister = document.getElementById("switchToRegister");
+const switchToLogin = document.getElementById("switchToLogin");
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+
+openBtn.onclick = () => {
+    modal.style.display = "flex";
+};
+
+closeBtn.onclick = () => {
+    modal.style.display = "none";
+};
+
+window.onclick = function(event) {
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+};
+switchToRegister.onclick = () => {
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+};
+
+switchToLogin.onclick = () => {
+    registerForm.style.display = "none";
+    loginForm.style.display = "block";
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+
+const registerForm = document.getElementById("registerForm");
+const password = document.getElementById("regPassword");
+const password2 = document.getElementById("regPassword2");
+const errorText = document.getElementById("passwordError");
+
+registerForm.addEventListener("submit", (e) => {
+
+    if (password.value !== password2.value) {
+        e.preventDefault(); // блокируем отправку формы
+        errorText.textContent = "Passwords do not match";
+        errorText.style.display = "block";
+        password2.focus();
+        return;
+    }
+
+    errorText.style.display = "none";
+
+});
+
+});
+
+});
+
+console.log("script loaded");
