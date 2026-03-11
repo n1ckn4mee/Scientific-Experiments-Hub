@@ -415,3 +415,125 @@ body.dark .chapter{
 .laws{
     margin-left:20px;
 }
+
+/* ========================= */
+/* 📱 Планшеты */
+@media (max-width: 900px){
+
+.header-container{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.login-btn{
+    position:static;
+    align-self:flex-start;
+}
+
+.tabs{
+    flex-wrap:wrap;
+}
+
+.footer-container{
+    flex-direction:column;
+    gap:20px;
+}
+
+.social-links img{
+    width:50px;
+    height:50px;
+}
+
+.modal-content{
+    width:90%;
+    padding:40px;
+}
+
+}
+
+/* ========================= */
+/* 📱 Телефоны */
+@media (max-width: 600px){
+
+header{
+    padding:15px;
+}
+
+header h1{
+    font-size:20px;
+}
+
+header p{
+    font-size:14px;
+}
+
+.tabs{
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.tab{
+    padding:8px 15px;
+    font-size:14px;
+}
+
+.container{
+    padding:0 15px 40px;
+}
+
+.filter-section{
+    padding:15px;
+}
+
+.grid{
+    gap:18px;
+}
+
+.card img{
+    height:160px;
+}
+
+.card h3{
+    font-size:16px;
+}
+
+.card p{
+    font-size:13px;
+}
+
+.article{
+    padding:25px;
+}
+
+.chapter{
+    padding:18px;
+}
+
+.article-intro{
+    font-size:16px;
+}
+
+.footer-container{
+    text-align:center;
+}
+
+.social-links{
+    justify-content:center;
+}
+
+.social-links img{
+    width:45px;
+    height:45px;
+}
+
+.modal-content{
+    width:95%;
+    padding:25px;
+}
+
+.theme-switch{
+    margin-top:10px;
+}
+
+}
